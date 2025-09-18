@@ -7,6 +7,11 @@
   margin: 0;
   //   box-sizing: border-box;
 }
+html,
+body {
+  // max-width: 100%;
+  overflow-x: hidden;
+}
 .navbar {
   background-color: #001aff2b;
   display: flex;
@@ -57,6 +62,7 @@
 }
 
 .hero-section {
+  position: relative;
   background: linear-gradient(
       90deg,
       rgba(255, 255, 255, 0.9) 16.58%,
@@ -84,7 +90,9 @@
   background-color: $primary-color;
   display: flex;
   flex-direction: column;
-
+  position: absolute;
+  bottom: 0;
+  min-width: 100%;
   .feature-div {
     display: flex;
     flex-direction: column;
@@ -638,6 +646,7 @@
     margin: 10px;
 
     .input-field {
+      color: #a3aac2;
       width: 100%;
       height: auto;
       border-radius: 4px;
@@ -646,21 +655,12 @@
     }
 
     .message-field {
+      color: #a3aac2;
       width: 100%;
       height: auto;
       border-radius: 4px;
       border: none;
       padding: 10px;
-    }
-
-    .submit-btn {
-      background-color: $primary-color;
-      color: white;
-      border: none;
-      border-radius: 2px;
-      padding: 10px 20px;
-      font-family: work sans;
-      cursor: pointer;
     }
     .required {
       /* Caption */
@@ -670,6 +670,16 @@
       font-size: small;
       text-align: left;
       color: #667299;
+      align-self: flex-start;
+    }
+    .submit-btn {
+      background-color: $primary-color;
+      color: white;
+      border: none;
+      border-radius: 2px;
+      padding: 10px 20px;
+      font-family: work sans;
+      cursor: pointer;
     }
   }
 }
