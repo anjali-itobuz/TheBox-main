@@ -5,11 +5,10 @@
 * {
   padding: 0;
   margin: 0;
-  //   box-sizing: border-box;
+  font-family: "work sans";
 }
 html,
 body {
-  // max-width: 100%;
   overflow-x: hidden;
 }
 .navbar {
@@ -43,21 +42,44 @@ body {
   }
 
   .nav-right {
-    display: none;
-    flex-direction: column;
-    width: 100%;
-    position: absolute;
-    top: 60px;
-  }
-  .menu-toggle {
-    display: none;
-  }
-  .hamburger {
-    color: $primary-color;
-    font-size: 2rem;
-    display: block;
-    height: auto;
-    width: 30px;
+    position: relative;
+
+    img {
+      display: block;
+      height: 40px;
+      width: 40px;
+      padding-right: 20px;
+    }
+    .links {
+      display: none;
+      .items:hover {
+        cursor: pointer;
+        color: $secondary-color;
+      }
+    }
+    img:focus + .links {
+      display: flex;
+      padding-right: 200px;
+      font-size: 18px;
+      background-color: white;
+      flex-direction: column;
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 180px;
+      gap: 12px;
+      z-index: 10000;
+
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+
+      .items {
+        padding: 10px;
+      }
+    }
   }
 }
 
@@ -78,6 +100,7 @@ body {
   flex-direction: column;
 
   .moto {
+    text-align: center;
     font-size: xx-large;
     color: #292e3d;
     font-family: work sans;
@@ -160,7 +183,6 @@ body {
     flex-direction: column;
     justify-content: space-around;
     flex-wrap: nowrap;
-    align-items: flex-start;
     align-content: center;
 
     .quality {
@@ -209,8 +231,8 @@ body {
   .about-content {
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    align-items: start;
+    justify-content: center;
+    align-items: center;
     background-color: $primary-color;
     // margin-top: 20px;
     .about-title {
@@ -226,7 +248,7 @@ body {
     .about-text {
       margin: 10px;
       padding: 15px;
-      text-align: start;
+      text-align: center;
       color: #ffffff;
       font-family: work sans;
       font-size: small;
@@ -260,62 +282,69 @@ body {
     font-size: x-large;
   }
 
-  .service-card:nth-child(even) {
+  .service-cards {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    margin: 10px;
-    padding: 10px;
-    width: 230px;
-    height: 120px;
-    background: #ffffff;
-    box-shadow: 0px 0px 37px -2px rgba(17, 24, 39, 0.05);
-    border-radius: 4px;
 
-    .service-icon {
+    .service-card:nth-child(even) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 10px;
       padding: 10px;
-      text-align: center;
-    }
-    .rectangle {
-      padding: 10px;
-      text-align: center;
-    }
-    .service-text {
-      padding: 10px;
-      text-align: center;
-      color: $primary-color;
-      font-family: work sans;
-      font-weight: 500;
-    }
-  }
-  .service-card:nth-child(odd) {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin: 10px;
-    padding: 10px;
-    width: 230px;
-    height: 120px;
-    background: #2947a9;
-    box-shadow: 0px 0px 37px -2px rgba(17, 24, 39, 0.05);
-    border-radius: 4px;
+      width: 230px;
+      height: 120px;
+      background: #ffffff;
+      box-shadow: 0px 0px 37px -2px rgba(17, 24, 39, 0.05);
+      border-radius: 4px;
 
-    .service-icon {
-      padding: 10px;
-      text-align: center;
+      .service-icon {
+        padding: 10px;
+        text-align: center;
+      }
+      .rectangle {
+        padding: 10px;
+        text-align: center;
+      }
+      .service-text {
+        padding: 10px;
+        text-align: center;
+        color: $primary-color;
+        font-family: work sans;
+        font-weight: 500;
+      }
     }
-    .rectangle {
+    .service-card:nth-child(odd) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 10px;
       padding: 10px;
-      text-align: center;
-    }
-    .service-text {
-      padding: 10px;
-      text-align: center;
-      color: #ffffff;
-      font-family: work sans;
-      font-weight: 500;
+      width: 230px;
+      height: 120px;
+      background: #2947a9;
+      box-shadow: 0px 0px 37px -2px rgba(17, 24, 39, 0.05);
+      border-radius: 4px;
+
+      .service-icon {
+        padding: 10px;
+        text-align: center;
+      }
+      .rectangle {
+        padding: 10px;
+        text-align: center;
+      }
+      .service-text {
+        padding: 10px;
+        text-align: center;
+        color: #ffffff;
+        font-family: work sans;
+        font-weight: 500;
+      }
     }
   }
 }
@@ -385,12 +414,14 @@ body {
       font-weight: 600;
       font-size: xx-large;
       margin: 10px;
+      text-align: center;
     }
     .stats-right-content {
       color: #525b7a;
       font-family: work sans;
       font-size: small;
       margin: 10px;
+      text-align: center;
     }
     .stats-right-btn {
       background-color: $primary-color;
@@ -418,6 +449,7 @@ body {
   display: flex;
   justify-content: center;
   flex-direction: column;
+  align-items: center;
 
   .ads-left {
     display: flex;
@@ -432,12 +464,14 @@ body {
       color: #ffffff;
       font-size: x-large;
       font-family: work sans;
+      text-align: center;
     }
 
     .ads-contact {
       font-family: work sans;
       font-size: x-small;
       color: #ffffff;
+      text-align: center;
     }
   }
 
@@ -486,7 +520,7 @@ body {
 
     .project-left-section {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       justify-content: flex-start;
       align-items: flex-start;
 
@@ -498,11 +532,13 @@ body {
         font-style: normal;
         font-weight: 500;
         text-align: center;
-        color: $primary-color;
+        color: #2947a9;
         margin: 10px;
+        flex-direction: column-reverse;
 
         .all-img {
           padding-right: 5px;
+          rotate: 90deg;
         }
       }
 
